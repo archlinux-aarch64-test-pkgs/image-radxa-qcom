@@ -4,7 +4,7 @@ This repository publishes Arch Linux test images for Radxa Qualcomm devices buil
 
 The images are built manually through GitHub Actions and published as GitHub Release assets. Each release includes:
 
-- A compressed `.7z` image.
+- Compressed `.img.xz` images for standard (512-byte sector) and UFS (4096-byte sector) storage, which flashing tools can write directly.
 - A `.pkglist.txt` file listing every installed package and version in the image.
 - Release notes with package additions, removals, and version changes compared with the previous non-draft release when a previous package list is available.
 

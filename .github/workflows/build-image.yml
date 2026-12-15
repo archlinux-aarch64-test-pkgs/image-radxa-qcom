@@ -11,7 +11,7 @@ env:
   BUILDER_REF: custom
   NORMAL_PRESET: arch-ports-radxa-qcom-kde
   UFS_PRESET: arch-ports-radxa-qcom-kde-ufs
-  IMAGE_GLOB: ArchLinux-Ports-Radxa-Qualcomm-KDE-*.7z
+  IMAGE_GLOB: ArchLinux-Ports-Radxa-Qualcomm-KDE-*.img.xz
 
 jobs:
   build-and-release:
@@ -44,7 +44,6 @@ jobs:
 
           pacman -Syu --noconfirm --needed \
             github-cli \
-            p7zip \
             rsync \
             wget \
             pyalpm \
@@ -95,7 +94,7 @@ jobs:
           ufs_source="${ufs_images[0]}"
           normal_source_name="$(basename "${normal_source}")"
           timestamp="${normal_source_name#ArchLinux-Ports-Radxa-Qualcomm-KDE-}"
-          timestamp="${timestamp%.7z}"
+          timestamp="${timestamp%.img.xz}"
 
           if [[ ! "${timestamp}" =~ ^[0-9]{14}$ ]]; then
             echo "::error::Could not parse a 14-digit timestamp from ${normal_source_name}"
@@ -109,8 +108,8 @@ jobs:
           fi
 
           mkdir -p release-work/assets
-          normal_image="release-work/assets/ArchLinux-Ports-Radxa-Qualcomm-KDE-${timestamp}.7z"
-          ufs_image="release-work/assets/ArchLinux-Ports-Radxa-Qualcomm-KDE-UFS-${timestamp}.7z"
+          normal_image="release-work/assets/ArchLinux-Ports-Radxa-Qualcomm-KDE-${timestamp}.img.xz"
+          ufs_image="release-work/assets/ArchLinux-Ports-Radxa-Qualcomm-KDE-UFS-${timestamp}.img.xz"
           pkglist="release-work/assets/ArchLinux-Ports-Radxa-Qualcomm-KDE-${timestamp}.pkglist.txt"
 
           install -m 0644 "${normal_source}" "${normal_image}"
